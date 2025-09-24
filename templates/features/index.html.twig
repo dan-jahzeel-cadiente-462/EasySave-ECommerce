@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Our Services{% endblock %}
+
+{% block body %}
+    <style>
+        .example-wrapper {
+            margin: 1em auto;
+            max-width: 800px;
+            width: 95%;
+            font: 18px/1.5 sans-serif;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .example-wrapper code {
+            background: #F5F5F5;
+            padding: 2px 6px;
+        }
+    </style>
+
+    <div class="example-wrapper">
+        <section class="bg-white dark:bg-gray-900">
+            <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+                <div class="max-w-screen-md mb-8 lg:mb-16">
+                    <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">Built for business, designed for you.</h2>
+                    <p class="text-gray-500 sm:text-xl dark:text-gray-400">At our core, we focus on where technology, innovation, and value converge to drive long-term growth and success for businesses like yours.</p>
+                </div>
+                <div class="space-y-8 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-12 md:space-y-0">
+                    <div>
+                        <div class="flex justify-center items-center mb-4 w-10 h-10 rounded-full bg-primary-100 lg:h-12 lg:w-12 dark:bg-primary-900">
+                            <svg class="w-5 h-5 text-primary-600 lg:w-6 lg:h-6 dark:text-primary-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 2a1 1 0 00-1 1v2a1 1 0 002 0V3a1 1 0 00-1-1zm6 3H9a1 1 0 01-1-1V3a1 1 0 00-2 0v1a3 3 0 00-3 3v.143A3.003 3.003 0 004 9.172V17a1 1 0 001 1h8a1 1 0 001-1V5a1 1 0 00-1-1zM5 10a1 1 0 100 2h10a1 1 0 100-2H5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-xl font-bold dark:text-white">Free Shipping</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Enjoy fast and reliable shipping on all orders, with no hidden costs. We make sure your products arrive on time, every time.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center items-center mb-4 w-10 h-10 rounded-full bg-primary-100 lg:h-12 lg:w-12 dark:bg-primary-900">
+                            <svg class="w-5 h-5 text-primary-600 lg:w-6 lg:h-6 dark:text-primary-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-10a1 1 0 112 0v4a1 1 0 11-2 0v-4zm-2.828 2.828a1 1 0 011.414 0L10 11.414l1.414-1.414a1 1 0 011.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-xl font-bold dark:text-white">Easy Returns</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Our hassle-free return policy ensures you can shop with confidence. If you're not satisfied, we make it easy to return or exchange your items.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center items-center mb-4 w-10 h-10 rounded-full bg-primary-100 lg:h-12 lg:w-12 dark:bg-primary-900">
+                            <svg class="w-5 h-5 text-primary-600 lg:w-6 lg:h-6 dark:text-primary-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2h2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-xl font-bold dark:text-white">Secure Checkout</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Shop with confidence knowing your payment information is secure. We use industry-leading encryption and fraud protection to keep your data safe.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center items-center mb-4 w-10 h-10 rounded-full bg-primary-100 lg:h-12 lg:w-12 dark:bg-primary-900">
+                            <svg class="w-5 h-5 text-primary-600 lg:w-6 lg:h-6 dark:text-primary-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM6.586 11.414a2 2 0 01-2.828-2.828l2-2a2 2 0 012.828 2.828l-2 2zm7.07-7.07a2 2 0 012.828 2.828l-2 2a2 2 0 01-2.828-2.828l2-2zM10 13a3 3 0 100-6 3 3 0 000 6z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-xl font-bold dark:text-white">24/7 Customer Support</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Our dedicated support team is available around the clock to assist you with any questions or issues. We're here to help you succeed, day or night.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center items-center mb-4 w-10 h-10 rounded-full bg-primary-100 lg:h-12 lg:w-12 dark:bg-primary-900">
+                            <svg class="w-5 h-5 text-primary-600 lg:w-6 lg:h-6 dark:text-primary-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM6 8a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm0 4a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-xl font-bold dark:text-white">Quality Guarantee</h3>
+                        <p class="text-gray-500 dark:text-gray-400">We stand by the quality of our products. Our warranty and guarantee programs ensure your peace of mind and satisfaction with every purchase.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-center items-center mb-4 w-10 h-10 rounded-full bg-primary-100 lg:h-12 lg:w-12 dark:bg-primary-900">
+                            <svg class="w-5 h-5 text-primary-600 lg:w-6 lg:h-6 dark:text-primary-300" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM6 8a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm0 4a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="mb-2 text-xl font-bold dark:text-white">Streamlined Operations</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Our powerful workflows are designed to keep your business running smoothly. We provide the tools to automate tasks and ensure efficiency, so you can focus on growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}

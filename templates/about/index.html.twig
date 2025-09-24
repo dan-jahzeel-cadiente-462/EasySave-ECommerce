@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About Us{% endblock %}
+
+{% block body %}
+    <style>
+        .about-wrapper {
+            margin: 1em auto;
+            max-width: 800px;
+            width: 95%;
+            font: 18px/1.5 sans-serif;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .about-wrapper code {
+            background: #F5F5F5;
+            padding: 2px 6px;
+        }
+    </style>
+
+    <div class="about-wrapper">
+        <section class="bg-white dark:bg-gray-900">
+            <div class="py-8 px-4 mx-auto max-w-screen-xl sm:py-16 lg:px-6">
+                <div class="max-w-screen-md mb-8 lg:mb-16">
+                    <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">Our Story: A Passion for Products.</h2>
+                    <p class="text-gray-500 sm:text-xl dark:text-gray-400">We are a team of passionate individuals dedicated to sourcing and delivering high-quality products that you'll love. Our mission is to make online shopping a delightful and effortless experience for everyone.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold dark:text-white">Our Commitment to Quality</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Our journey began with a simple goal: to offer a curated selection of products that meet the highest standards of quality and craftsmanship. We carefully vet every item to ensure it brings value and joy to your life.</p>
+                        <p class="text-gray-500 dark:text-gray-400">We believe that a great product is more than just an item; it's an experience. From the moment you browse our collection to the day your order arrives, we strive to provide excellence at every step.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold dark:text-white">Seamless Shopping, Happy Customers</h3>
+                        <p class="text-gray-500 dark:text-gray-400">Our mission is to create a seamless and secure shopping environment. We've designed our platform to be intuitive and easy to use, so you can find what you need and check out with confidence.</p>
+                        <p class="text-gray-500 dark:text-gray-400">Your satisfaction is our top priority. We're committed to providing exceptional customer service and support, ensuring that you have a smooth and enjoyable shopping journey with us.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,459 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello ShoppingController!
+{% endblock %}
+
+{% block body %}
+	<style>
+		.gradient-bg {
+			background: linear-gradient(135deg, #3bad59 0%, #96e3abff 100%);
+		}
+		.product-card {
+			transition: all 0.3s ease;
+			backdrop-filter: blur(10px);
+		}
+		.product-card:hover {
+			transform: translateY(-8px) scale(1.02);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+		}
+		.star {
+			color: #d1d5db;
+			transition: all 0.2s;
+		}
+		.star.filled {
+			color: #fbbf24;
+		}
+		.star:hover {
+			transform: scale(1.2);
+		}
+		.slider-container {
+			scroll-behavior: smooth;
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+		}
+		.slider-container::-webkit-scrollbar {
+			display: none;
+		}
+		.cart-animation {
+			animation: cartBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+		}
+		@keyframes cartBounce {
+			0% {
+				transform: scale(1);
+			}
+			50% {
+				transform: scale(1.3);
+			}
+			100% {
+				transform: scale(1);
+			}
+		}
+		.filter-chip {
+			transition: all 0.2s;
+		}
+		.filter-chip:hover {
+			transform: translateY(-2px);
+		}
+		.filter-chip.active {
+			background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+		}
+		.loading-spinner {
+			animation: spin 1s linear infinite;
+		}
+		@keyframes spin {
+			from {
+				transform: rotate(0deg);
+			}
+			to {
+				transform: rotate(360deg);
+			}
+		}
+		.fade-in {
+			animation: fadeIn 0.5s ease-in;
+		}
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(20px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+		.wishlist-heart {
+			transition: all 0.3s;
+		}
+		.wishlist-heart.active {
+			color: #ef4444;
+			transform: scale(1.2);
+		}
+		.search-suggestion {
+			transition: all 0.2s;
+		}
+		.search-suggestion:hover {
+			background: #f3f4f6;
+		}
+		.filter-dropdown {
+			max-height: 0;
+			overflow: hidden;
+			transition: max-height 0.3s ease;
+		}
+		.filter-dropdown.open {
+			max-height: 300px;
+		}
+		.price-range-track {
+			background: linear-gradient(to right, #3b82f6 0%, #3b82f6 100%);
+		}
+		.advanced-filter-badge {
+			animation: pulse 2s infinite;
+		}
+		@keyframes pulse {
+			0,
+			100% {
+				opacity: 1;
+			}
+			50% {
+				opacity: 0.7;
+			}
+		}
+	</style>
+	<div class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen">
+		<div
+			class="max-w-7xl mx-auto p-4 lg:p-6">
+			<!-- Enhanced Header with Advanced Search -->
+			<div class="gradient-bg rounded-2xl shadow-xl p-6 mb-8 text-white">
+				<div
+					class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+
+					<!-- Title -->
+					<div class="text-center lg:text-left">
+						<h1 class="text-4xl font-bold mb-1">Premium Shop v2.5</h1>
+						<p class="text-blue-100">Advanced search, filtering & sorting experience</p>
+					</div>
+
+					<!-- Search Bar -->
+					<div class="relative w-full max-w-2xl flex-1">
+						<div class="relative">
+							<input
+							type="text" id="searchInput" placeholder="Search by name, category, price range..." class="w-full pl-12 pr-24 py-3 bg-white/20 backdrop-blur-sm
+								                                    border border-white/30 rounded-xl text-white
+								                                    placeholder-white/70 focus:ring-2 focus:ring-white/50
+								                                    focus:border-transparent">
+
+							<!-- Search Icon -->
+							<svg class="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0
+								                                7 7 0 0114 0z"/>
+							</svg>
+
+							<!-- Voice Search -->
+							<button id="voiceSearch" class="absolute right-12 top-1/2 -translate-y-1/2 text-white/70 hover:text-white">
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7
+									                                    0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3
+									                                    3 0 01-3-3V5a3 3 0 116 0v6a3 3
+									                                    0 01-3 3z"/>
+								</svg>
+							</button>
+
+							<!-- Clear Button -->
+							<button id="clearSearch" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white hidden">
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+								</svg>
+							</button>
+						</div>
+
+						<!-- Suggestions -->
+						<div id="searchSuggestions" class="absolute top-full left-0 right-0 bg-white rounded-lg
+							                                shadow-xl mt-2 hidden z-20 max-h-60 overflow-y-auto"></div>
+					</div>
+
+					<!-- Cart & Wishlist -->
+					<div
+						class="flex items-center gap-4 justify-center lg:justify-end">
+						<!-- Wishlist -->
+						<button id="wishlistBtn" class="relative bg-white/20 backdrop-blur-sm hover:bg-white/30
+								                                text-white px-4 py-3 rounded-xl flex items-center gap-2 transition-all">
+							<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12
+								                                20.364l7.682-7.682a4.5 4.5 0
+								                                00-6.364-6.364L12 7.682l-1.318-1.364a4.5
+								                                4.5 0 00-6.364 0z"/>
+							</svg>
+							<span id="wishlistCount" class="bg-red-500 text-white text-xs rounded-full px-2 py-0.5">0</span>
+						</button>
+
+						<!-- Cart -->
+						<button id="cartBtn" class="relative bg-white/20 backdrop-blur-sm hover:bg-white/30
+								                                text-white px-4 py-3 rounded-xl flex items-center gap-2 transition-all">
+							<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0
+								                                0L7 13m0 0l-2.5 5M7 13l2.5
+								                                5m6-5v6a2 2 0 01-2 2H9a2 2
+								                                0 01-2-2v-6m8 0V9a2 2 0
+								                                00-2-2H9a2 2 0 00-2 2v4.01"/>
+							</svg>
+							Cart
+							<span id="cartCount" class="bg-green-500 text-white text-xs rounded-full px-2 py-0.5">0</span>
+						</button>
+					</div>
+				</div>
+			</div>
+
+
+			<!-- Advanced Filters Panel -->
+			<div
+				class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 mb-8">
+				<!-- Quick Filters Row -->
+				<div class="flex flex-wrap items-center gap-4 mb-6">
+					<div class="flex items-center gap-2">
+						<span class="text-sm font-medium text-gray-700">Quick Filters:</span>
+						<button class="filter-chip quick-filter bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded-full text-sm" data-filter="on-sale">On Sale</button>
+						<button class="filter-chip quick-filter bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded-full text-sm" data-filter="new-arrivals">New</button>
+						<button class="filter-chip quick-filter bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded-full text-sm" data-filter="top-rated">Top Rated</button>
+						<button class="filter-chip quick-filter bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-1 rounded-full text-sm" data-filter="under-50">Under $50</button>
+					</div>
+					<button id="advancedFiltersToggle" class="ml-auto bg-green-400 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2">
+						<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+						</svg>
+						Advanced Filters
+						<span id="activeFiltersCount" class="bg-white-500 text-white text-xs rounded-full px-2 py-1 hidden">0</span>
+					</button>
+				</div>
+
+				<!-- Advanced Filters Dropdown -->
+				<div id="advancedFilters" class="filter-dropdown border-t pt-6">
+					<div
+						class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+						<!-- Category Filter -->
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-3">Categories</label>
+							<div class="space-y-2">
+								<label class="flex items-center">
+									<input type="checkbox" class="category-filter rounded text-blue-600" value="" checked>
+									<span class="ml-2 text-sm">All Categories</span>
+								</label>
+								<label class="flex items-center">
+									<input type="checkbox" class="category-filter rounded text-blue-600" value="electronics">
+									<span class="ml-2 text-sm">Electronics</span>
+								</label>
+								<label class="flex items-center">
+									<input type="checkbox" class="category-filter rounded text-blue-600" value="clothing">
+									<span class="ml-2 text-sm">Fashion</span>
+								</label>
+								<label class="flex items-center">
+									<input type="checkbox" class="category-filter rounded text-blue-600" value="books">
+									<span class="ml-2 text-sm">Books</span>
+								</label>
+								<label class="flex items-center">
+									<input type="checkbox" class="category-filter rounded text-blue-600" value="home">
+									<span class="ml-2 text-sm">Home</span>
+								</label>
+							</div>
+						</div>
+
+						<!-- Price Range -->
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-3">Price Range</label>
+							<div class="space-y-3">
+								<div class="flex items-center gap-2">
+									<input type="number" id="minPrice" placeholder="Min" class="w-20 px-2 py-1 border rounded text-sm">
+									<span class="text-gray-500">to</span>
+									<input type="number" id="maxPrice" placeholder="Max" class="w-20 px-2 py-1 border rounded text-sm">
+								</div>
+								<input type="range" id="priceRange" min="0" max="1000" value="1000" class="w-full">
+								<div class="flex justify-between text-xs text-gray-500">
+									<span>$0</span>
+									<span id="priceRangeValue">$1000</span>
+								</div>
+							</div>
+						</div>
+
+						<!-- Rating Filter -->
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-3">Minimum Rating</label>
+							<div class="space-y-2">
+								<label class="flex items-center">
+									<input type="radio" name="rating" class="rating-filter" value="0" checked>
+									<span class="ml-2 text-sm">Any Rating</span>
+								</label>
+								<label class="flex items-center">
+									<input type="radio" name="rating" class="rating-filter" value="4">
+									<span class="ml-2 text-sm">⭐⭐⭐⭐ & up</span>
+								</label>
+								<label class="flex items-center">
+									<input type="radio" name="rating" class="rating-filter" value="4.5">
+									<span class="ml-2 text-sm">⭐⭐⭐⭐⭐ 4.5 & up</span>
+								</label>
+							</div>
+						</div>
+
+						<!-- Availability & Features -->
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-3">Features</label>
+							<div class="space-y-2">
+								<label class="flex items-center">
+									<input type="checkbox" id="inStockOnly" class="rounded text-blue-600">
+									<span class="ml-2 text-sm">In Stock Only</span>
+								</label>
+								<label class="flex items-center">
+									<input type="checkbox" id="freeShipping" class="rounded text-blue-600">
+									<span class="ml-2 text-sm">Free Shipping</span>
+								</label>
+								<label class="flex items-center">
+									<input type="checkbox" id="hasDiscount" class="rounded text-blue-600">
+									<span class="ml-2 text-sm">Has Discount</span>
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<!-- Filter Actions -->
+					<div class="flex justify-between items-center mt-6 pt-4 border-t">
+						<button id="clearAllFilters" class="text-gray-600 hover:text-gray-800 text-sm">Clear All Filters</button>
+						<div class="flex gap-2">
+							<button id="saveFilters" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">Save Filters</button>
+							<button id="applyFilters" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">Apply Filters</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Sort Options -->
+				<div class="flex flex-wrap items-center justify-between gap-4 mt-6 pt-6 border-t">
+					<div class="flex items-center gap-4">
+						<label class="text-sm font-medium text-gray-700">Sort by:</label>
+						<select id="sortSelect" class="bg-white border border-gray-300 rounded-xl px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+							<option value="relevance">Relevance</option>
+							<option value="name-asc">Name A-Z</option>
+							<option value="name-desc">Name Z-A</option>
+							<option value="price-low">Price: Low to High</option>
+							<option value="price-high">Price: High to Low</option>
+							<option value="rating-high">Highest Rated</option>
+							<option value="rating-low">Lowest Rated</option>
+							<option value="newest">Newest First</option>
+							<option value="oldest">Oldest First</option>
+							<option value="discount">Best Deals</option>
+							<option value="popular">Most Popular</option>
+						</select>
+					</div>
+
+					<div class="flex items-center gap-4">
+						<span id="productCount" class="text-sm text-gray-600"></span>
+						<div class="flex gap-2">
+							<button id="gridView" class="p-2 rounded-lg bg-green-400 text-white">
+								<svg class="h-4 w-4" fill="currentColor" viewbox="0 0 20 20">
+									<path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+								</svg>
+							</button>
+							<button id="listView" class="p-2 rounded-lg bg-gray-200 text-gray-600">
+								<svg class="h-4 w-4" fill="currentColor" viewbox="0 0 20 20">
+									<path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Enhanced Featured Slider -->
+			<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6 mb-8">
+				<div class="flex justify-between items-center mb-6">
+					<div>
+						<h2 class="text-2xl font-bold text-gray-800">🔥 Featured Deals</h2>
+						<p class="text-gray-600">Handpicked products with special offers</p>
+					</div>
+					<div class="flex gap-2">
+						<button id="sliderPrev" class="p-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 transition-all shadow-lg">
+							<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+							</svg>
+						</button>
+						<button id="sliderNext" class="p-3 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 transition-all shadow-lg">
+							<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+							</svg>
+						</button>
+					</div>
+				</div>
+				<div
+					id="featuredSlider" class="flex gap-6 overflow-x-auto slider-container pb-4"><!-- Featured products populated by JS -->
+				</div>
+			</div>
+
+			<!-- Enhanced Products Grid -->
+			<div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-6">
+				<div
+					id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Products populated by JS -->
+				</div>
+				<div id="loadingSpinner" class="hidden text-center py-8">
+					<div class="loading-spinner inline-block w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full"></div>
+					<p class="text-gray-600 mt-2">Loading products...</p>
+				</div>
+				<div id="noResults" class="hidden text-center py-12">
+					<div class="text-6xl mb-4">🔍</div>
+					<h3 class="text-xl font-semibold text-gray-800 mb-2">No products found</h3>
+					<p class="text-gray-600 mb-4">Try adjusting your search or filters</p>
+					<button id="resetFilters" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">Reset All Filters</button>
+				</div>
+			</div>
+
+			<!-- Enhanced Cart Modal -->
+			<div id="cartModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50">
+				<div class="flex items-center justify-center min-h-screen p-4">
+					<div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl">
+						<div class="p-6 border-b border-gray-200">
+							<div class="flex justify-between items-center">
+								<h3 class="text-xl font-bold text-gray-800">🛒 Shopping Cart</h3>
+								<button id="closeCart" class="text-gray-500 hover:text-gray-700 p-2 rounded-full hover:bg-gray-100">
+									<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+									</svg>
+								</button>
+							</div>
+						</div>
+						<div
+							id="cartItems" class="max-h-96 overflow-y-auto p-6"><!-- Cart items populated by JS -->
+						</div>
+						<div class="p-6 border-t border-gray-200 bg-gray-50 rounded-b-2xl">
+							<div class="flex justify-between items-center mb-4">
+								<span class="text-lg font-semibold">Total:</span>
+								<span id="cartTotal" class="text-2xl font-bold text-green-600">Php 0.00</span>
+							</div>
+							<button id="checkoutBtn" class="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-3 rounded-xl font-semibold transition-all shadow-lg">
+								Proceed to Checkout 🚀
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+    <script>
+        window.addEventListener('pageshow', function(event) {
+        if (event.persisted) {
+            // This check ensures the code only runs when the page is
+            // restored from the browser's history cache.
+            console.log('Page restored from bfcache. Re-initializing scripts.');
+            // Call your main initialization function here
+            initializeShoppingPage();
+        }
+        });
+
+        // You should also call your initialization function on a normal load
+        document.addEventListener('DOMContentLoaded', function() {
+        initializeShoppingPage();
+        });
+
+        function initializeShoppingPage() {
+        // Your existing script logic goes here.
+        // E.g., fetch products, set up event listeners for filters, etc.
+        fetchAndDisplayProducts();
+        setupEventListeners();
+        // ... other functions
+        }
+
+    </script>
+{% endblock %}
